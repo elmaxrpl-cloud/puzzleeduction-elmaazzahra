@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puzzle Education</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <h1>🧩 Puzzle Education</h1>
+    <p>Susun potongan gambar menjadi gambar yang utuh!</p>
+</header>
+
+<main>
+
+    <!-- HALAMAN UTAMA -->
+    <section id="home" class="page active">
+        <div class="welcome">
+            <h2>Selamat Datang!</h2>
+            <p>
+                Asah kemampuan berpikir dan konsentrasimu
+                melalui permainan Puzzle Education.
+            </p>
+            <button onclick="showInstructions()">Mulai Bermain</button>
+        </div>
+
+        <div class="stats">
+            <div>
+                <h3 id="completedCount">0</h3>
+                <p>Level Selesai</p>
+            </div>
+            <div>
+                <h3 id="totalScore">0</h3>
+                <p>Total Skor</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- INSTRUKSI -->
+    <section id="instructions" class="page">
+        <h2>📖 Cara Bermain</h2>
+        <ol>
+            <li>Pilih salah satu gambar puzzle.</li>
+            <li>Pilih level yang tersedia.</li>
+            <li>Susun gambar dengan menukar dua potongan.</li>
+            <li>Selesaikan puzzle sebelum menyerah.</li>
+            <li>Dapatkan skor setelah menyelesaikan permainan.</li>
+        </ol>
+        <p>
+            Semakin tinggi level, semakin banyak potongan
+            puzzle yang harus disusun.
+        </p>
+        <button onclick="showGallery()">Pilih Gambar</button>
+        <button class="secondary" onclick="showPage('home')">Kembali</button>
+    </section>
+
+    <!-- PILIH GAMBAR -->
+    <section id="gallery" class="page">
+        <h2>🖼️ Pilih Gambar Puzzle</h2>
+        <p>Pilih gambar yang ingin kamu susun.</p>
+        <div id="galleryList" class="gallery"></div>
+        <button class="secondary" onclick="showPage('home')">Kembali</button>
+    </section>
+
+    <!-- PILIH LEVEL -->
+    <section id="levels" class="page">
+        <h2 id="selectedImageTitle">Pilih Level</h2>
+        <div id="levelList" class="level-list"></div>
+        <button class="secondary" onclick="showGallery()">Kembali ke Gambar</button>
+    </section>
+
+    <!-- HALAMAN PERMAINAN -->
+    <section id="game" class="page">
+        <div class="game-heading">
+            <h2 id="gameTitle">Puzzle</h2>
+            <div class="game-info">
+                <span>⏱️ <b id="timer">00:00</b></span>
+                <span>🔄 <b id="moves">0</b> langkah</span>
+                <span>⭐ <b id="score">0</b></span>
+            </div>
+        </div>
+
+        <div class="reference">
+            <p>Gambar contoh:</p>
+            <img id="referenceImage" src="" alt="Contoh gambar puzzle">
+        </div>
+
+        <div id="puzzleBoard" class="puzzle-board"></div>
+
+        <p id="feedback" class="feedback">
+            Pilih dua potongan untuk menukar posisinya.
+        </p>
+
+        <button class="secondary" onclick="restartGame()">🔄 Ulangi</button>
+        <button class="secondary" onclick="backToLevels()">Kembali</button>
+    </section>
+
+    <!-- HASIL -->
+    <section id="result" class="page">
+        <h2>🎉 Puzzle Berhasil!</h2>
+        <p>Selamat, kamu berhasil menyelesaikan puzzle.</p>
+
+        <div class="result-card">
+            <h3>Hasil Permainan</h3>
+            <p>Level: <b id="resultLevel"></b></p>
+            <p>Waktu: <b id="resultTime"></b></p>
+            <p>Langkah: <b id="resultMoves"></b></p>
+            <h2>Skor: <span id="resultScore"></span></h2>
+        </div>
+
+        <button id="nextButton" onclick="nextLevel()">Level Berikutnya</button>
+        <button class="secondary" onclick="backToLevels()">Pilih Level</button>
+        <button class="secondary" onclick="showGallery()">Pilih Gambar Lain</button>
+    </section>
+
+    <!-- KEMENANGAN AKHIR -->
+    <section id="victory" class="page">
+        <h2>🏆 Luar Biasa!</h2>
+        <p>Kamu berhasil menyelesaikan seluruh 40 level!</p>
+        <h2>Total Skor: <span id="finalScore">0</span></h2>
+        <button onclick="showGallery()">Main Lagi</button>
+        <button class="secondary" onclick="resetProgress()">Reset Progres</button>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Puzzle Education | Game Edukasi</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html> 

@@ -1,0 +1,269 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3efff;
+    color: #30264a;
+    min-height: 100vh;
+}
+
+header {
+    background: #7553b8;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    margin-bottom: 8px;
+}
+
+main {
+    width: 92%;
+    max-width: 950px;
+    margin: 30px auto;
+}
+
+.page {
+    display: none;
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px #00000012;
+    margin-bottom: 25px;
+}
+
+.page.active {
+    display: block;
+}
+
+h2 {
+    margin-bottom: 15px;
+    color: #63439e;
+}
+
+p {
+    line-height: 1.6;
+}
+
+button {
+    background: #7553b8;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 10px 5px 0 0;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #56378f;
+}
+
+button:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+}
+
+.secondary {
+    background: #ddd6ed;
+    color: #30264a;
+}
+
+.welcome {
+    text-align: center;
+    padding: 35px 10px;
+}
+
+.welcome p {
+    margin: 15px auto;
+    max-width: 500px;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.stats div {
+    background: #eee8fa;
+    padding: 20px;
+    text-align: center;
+    border-radius: 12px;
+    min-width: 140px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.image-card {
+    background: #f5f1fc;
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.image-card:hover {
+    border-color: #7553b8;
+}
+
+.image-card img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.image-card h3 {
+    font-size: 15px;
+    margin-top: 8px;
+}
+
+.level-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.level-card {
+    padding: 20px 10px;
+    background: #eee8fa;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.level-card.locked {
+    opacity: 0.5;
+}
+
+.level-card p {
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+.game-heading {
+    text-align: center;
+}
+
+.game-info {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.game-info span {
+    background: #eee8fa;
+    padding: 10px 14px;
+    border-radius: 8px;
+}
+
+.reference {
+    text-align: center;
+    margin: 15px 0;
+}
+
+.reference img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid #7553b8;
+}
+
+.puzzle-board {
+    display: grid;
+    gap: 3px;
+    width: 100%;
+    max-width: 480px;
+    margin: 20px auto;
+    aspect-ratio: 1 / 1;
+    background: #ddd;
+    padding: 3px;
+    border-radius: 8px;
+}
+
+.puzzle-piece {
+    min-width: 0;
+    min-height: 0;
+    background-repeat: no-repeat;
+    cursor: pointer;
+    border: 2px solid white;
+    border-radius: 3px;
+    transition: border 0.15s;
+}
+
+.puzzle-piece.selected {
+    border: 4px solid #ffae00;
+}
+
+.feedback {
+    text-align: center;
+    font-weight: bold;
+    margin: 15px 0;
+    min-height: 25px;
+}
+
+.result-card {
+    background: #f3efff;
+    text-align: center;
+    padding: 25px;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+footer {
+    text-align: center;
+    background: #7553b8;
+    color: white;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 23px;
+    }
+
+    main {
+        width: 95%;
+        margin: 15px auto;
+    }
+
+    .page {
+        padding: 16px;
+    }
+
+    .game-info {
+        gap: 7px;
+    }
+
+    .game-info span {
+        font-size: 13px;
+        padding: 8px;
+    }
+
+    .puzzle-board {
+        max-width: 100%;
+    }
+
+    button {
+        font-size: 14px;
+    }
+} 
